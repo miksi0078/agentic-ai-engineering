@@ -1,0 +1,88 @@
+{
+  "name": "FAQ RAG Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "faq-assistant",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "145fca79-6bec-4c64-84f3-a9612e89956a",
+      "name": "Receive question",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        260,
+        300
+      ],
+      "webhookId": "c0afd29f-08ec-450c-92c7-c6f191324e16"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {}
+      },
+      "id": "cd930a42-dd4c-44e1-9eaf-b801257aa187",
+      "name": "Retrieve grounded answer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "0fe27b6b-0f47-4a56-9a7f-dbb74cbfb79a",
+      "name": "Return answer and source",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        780,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Receive question": {
+      "main": [
+        [
+          {
+            "node": "Retrieve grounded answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve grounded answer": {
+      "main": [
+        [
+          {
+            "node": "Return answer and source",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8b4e401b-b8a0-4a77-8aaf-4f4f853c8c0d",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

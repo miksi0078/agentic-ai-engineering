@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Reset a password",
+    "text": "To reset your password, open the sign-in page, choose “Forgot password”, and follow the reset link sent to your email address.",
+    "source": "account-help"
+  },
+  {
+    "title": "Cancel a subscription",
+    "text": "To cancel a subscription, open Billing in your account settings and select “Cancel plan”. Your access remains active until the end of the current billing period.",
+    "source": "billing-help"
+  },
+  {
+    "title": "Contact support",
+    "text": "For additional help, email support@example.com with a description of the issue and your account email address.",
+    "source": "support-help"
+  }
+]
