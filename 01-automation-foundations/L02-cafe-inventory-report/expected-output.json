@@ -1,0 +1,56 @@
+{
+  "restock": [
+    {
+      "product": "Chai",
+      "stock": 5,
+      "threshold": 10,
+      "price": 100,
+      "stock_value": 500,
+      "shortage": 5,
+      "status": "Restock required",
+      "priority": "High"
+    },
+    {
+      "product": "Burger",
+      "stock": 2,
+      "threshold": 5,
+      "price": 450,
+      "stock_value": 900,
+      "shortage": 3,
+      "status": "Restock required",
+      "priority": "High"
+    },
+    {
+      "product": "Juice",
+      "stock": 0,
+      "threshold": 8,
+      "price": 180,
+      "stock_value": 0,
+      "shortage": 8,
+      "status": "Restock required",
+      "priority": "High"
+    }
+  ],
+  "sufficient": [
+    {
+      "product": "Coffee",
+      "stock": 20,
+      "threshold": 10,
+      "price": 250,
+      "stock_value": 5000,
+      "shortage": 0,
+      "status": "Stock sufficient",
+      "priority": "Normal"
+    },
+    {
+      "product": "Pizza",
+      "stock": 10,
+      "threshold": 10,
+      "price": 850,
+      "stock_value": 8500,
+      "shortage": 0,
+      "status": "Stock sufficient",
+      "priority": "Normal"
+    }
+  ]
+}

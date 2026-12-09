@@ -1,0 +1,14 @@
+# Local secrets and private teaching assets
+.env
+.env.*
+!.env.example
+.n8n/
+node_modules/
+*.sqlite
+*.sqlite3
+credentials*.json
+*.key
+*.pem
+private/
+instructor-only/
+*.zip

@@ -1,0 +1,240 @@
+{
+  "name": "L02 - Cafe Inventory Report V02",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "dc404407-be3b-4323-abf1-0280b544559e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"products\": [\n    {\n      \"product\": \"Chai\",\n      \"stock\": 5,\n      \"threshold\": 10,\n      \"price\": 100\n    },\n    {\n      \"product\": \"Coffee\",\n      \"stock\": 20,\n      \"threshold\": 10,\n      \"price\": 250\n    },\n    {\n      \"product\": \"Burger\",\n      \"stock\": 2,\n      \"threshold\": 5,\n      \"price\": 450\n    },\n    {\n      \"product\": \"Pizza\",\n      \"stock\": 10,\n      \"threshold\": 10,\n      \"price\": 850\n    },\n    {\n      \"product\": \"Juice\",\n      \"stock\": 0,\n      \"threshold\": 8,\n      \"price\": 180\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "7d50ca6f-01cb-473e-85d6-c9990d800a65",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "products",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "cd12cfd0-f2b8-4092-af7d-9dd191b9e82d",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "29dc1b22-e156-4e58-9061-97dabb81d59e",
+              "name": "stock_value",
+              "value": "={{ $json.stock * $json.price }}",
+              "type": "number"
+            },
+            {
+              "id": "6253eba4-37d3-4679-bf8e-4ffe00bb19cd",
+              "name": "shortage",
+              "value": "={{ Math.max(0, $json.threshold - $json.stock) }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "7a5f335f-52aa-4338-8d3a-3a894ac23ec3",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "36ff2b78-28a4-4af5-a39d-0524efac2947",
+              "leftValue": "={{ $json.stock }}",
+              "rightValue": "={{ $json.threshold }}",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        896,
+        0
+      ],
+      "id": "3a41c25a-fb53-45f0-bc66-1bb0fe583aac",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b346793e-cf73-4407-b236-d1e09019b055",
+              "name": "status",
+              "value": "Restock required",
+              "type": "string"
+            },
+            {
+              "id": "2569fed9-5ddc-46fc-acfc-7e3a8034aad2",
+              "name": "priority",
+              "value": "High",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1120,
+        -96
+      ],
+      "id": "34791ce9-037a-417c-81ee-c2a29e500912",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a9986047-1b95-468b-9437-188686393dd3",
+              "name": "status",
+              "value": "Stock sufficient",
+              "type": "string"
+            },
+            {
+              "id": "0953bc5e-ca40-4eb3-8d92-62573baf6e51",
+              "name": "priority",
+              "value": "Normal",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1120,
+        96
+      ],
+      "id": "e00df562-3ada-4de4-b8d0-ac8161829418",
+      "name": "Edit Fields3"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "tags": [],
+  "nodeGroups": []
+}
