@@ -1,0 +1,29 @@
+{
+  "priority_report": {
+    "priority_products": [
+      {
+        "product": "Juice",
+        "stock": 0,
+        "threshold": 8,
+        "price": 180,
+        "stock_value": 0,
+        "shortage": 8
+      },
+      {
+        "product": "Chai",
+        "stock": 5,
+        "threshold": 10,
+        "price": 100,
+        "stock_value": 500,
+        "shortage": 5
+      }
+    ]
+  },
+  "management_summary": {
+    "sum_stock_value": 14900,
+    "count_product": 5,
+    "sum_shortage": 16,
+    "max_stock_value": 8500,
+    "average_stock_value": 2980
+  }
+}

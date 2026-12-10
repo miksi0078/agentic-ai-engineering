@@ -1,0 +1,34 @@
+{
+  "products": [
+    {
+      "product": "Chai",
+      "stock": 5,
+      "threshold": 10,
+      "price": 100
+    },
+    {
+      "product": "Coffee",
+      "stock": 20,
+      "threshold": 10,
+      "price": 250
+    },
+    {
+      "product": "Burger",
+      "stock": 2,
+      "threshold": 5,
+      "price": 450
+    },
+    {
+      "product": "Pizza",
+      "stock": 10,
+      "threshold": 10,
+      "price": 850
+    },
+    {
+      "product": "Juice",
+      "stock": 0,
+      "threshold": 8,
+      "price": 180
+    }
+  ]
+}

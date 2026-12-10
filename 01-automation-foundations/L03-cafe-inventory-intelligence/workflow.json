@@ -1,0 +1,285 @@
+{
+  "name": "L03 - Cafe Inventory Intelligence V03",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3adf770a-7930-4fbc-b974-58231c0382d5",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"products\": [\n    {\n      \"product\": \"Chai\",\n      \"stock\": 5,\n      \"threshold\": 10,\n      \"price\": 100\n    },\n    {\n      \"product\": \"Coffee\",\n      \"stock\": 20,\n      \"threshold\": 10,\n      \"price\": 250\n    },\n    {\n      \"product\": \"Burger\",\n      \"stock\": 2,\n      \"threshold\": 5,\n      \"price\": 450\n    },\n    {\n      \"product\": \"Pizza\",\n      \"stock\": 10,\n      \"threshold\": 10,\n      \"price\": 850\n    },\n    {\n      \"product\": \"Juice\",\n      \"stock\": 0,\n      \"threshold\": 8,\n      \"price\": 180\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "ce2e4155-1c10-4efe-b038-758e5c10bf2d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "products",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "8a12ae2b-adde-47bc-9936-32da0680a34b",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "29dc1b22-e156-4e58-9061-97dabb81d59e",
+              "name": "stock_value",
+              "value": "={{ $json.stock * $json.price }}",
+              "type": "number"
+            },
+            {
+              "id": "6253eba4-37d3-4679-bf8e-4ffe00bb19cd",
+              "name": "shortage",
+              "value": "={{ Math.max(0, $json.threshold - $json.stock) }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "da0ce35f-c888-4782-a59c-26f1c86d6507",
+      "name": "Edit Fields1"
+    },
+    {
+      "name": "Filter",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "id": "1fa1a06e-66a6-44ff-b2e4-68a84fd5e76a",
+      "position": [
+        896,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "06a76dcf-5ff5-4711-ac2c-7fbc66c44def",
+              "leftValue": "={{ $json.stock }}",
+              "rightValue": "={{ $json.threshold }}",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Sort",
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "id": "5a5c3ffe-bcbe-4f1f-868d-c81e156f4065",
+      "position": [
+        1120,
+        0
+      ],
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "shortage",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Limit",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "id": "e779b7c4-2115-403d-bb08-6fc5152f0418",
+      "position": [
+        1344,
+        0
+      ],
+      "parameters": {
+        "maxItems": 2
+      }
+    },
+    {
+      "name": "Aggregate",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "id": "7cf73bce-89d9-4ded-ba1a-e594afdae44b",
+      "position": [
+        1568,
+        0
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "priority_products",
+        "options": {}
+      }
+    },
+    {
+      "name": "Summarize",
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "id": "92821e67-0bb5-4590-9686-1a5ffb3dcbb8",
+      "position": [
+        816,
+        144
+      ],
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "sum",
+              "field": "stock_value"
+            },
+            {
+              "field": "product"
+            },
+            {
+              "aggregation": "sum",
+              "field": "shortage"
+            },
+            {
+              "aggregation": "max",
+              "field": "stock_value"
+            },
+            {
+              "aggregation": "average",
+              "field": "stock_value"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Summarize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Sort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}

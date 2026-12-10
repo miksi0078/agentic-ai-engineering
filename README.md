@@ -2,7 +2,7 @@
 
 **Muhammad Ilyas** · BS Artificial Intelligence · Applied AI & business automation
 
-![Progress](https://img.shields.io/badge/lectures-2%2F60-2563eb) ![Platform](https://img.shields.io/badge/platform-n8n-ea4b71) ![Status](https://img.shields.io/badge/status-learning%20in%20public-0d9488)
+![Progress](https://img.shields.io/badge/lectures-3%2F60-2563eb) ![Platform](https://img.shields.io/badge/platform-n8n-ea4b71) ![Status](https://img.shields.io/badge/status-learning%20in%20public-0d9488)
 
 A practical, project-driven journey from workflow automation to reliable AI agents. This portfolio documents hands-on development, testing, integration and commercial use cases. The goal is to build demonstrable skills, not just collect tutorials.
 
@@ -12,10 +12,11 @@ A practical, project-driven journey from workflow automation to reliable AI agen
 | --- | --- | --- |
 | [L01 — Café Stock Alert](01-automation-foundations/L01-cafe-stock-alert/) | Manual triggers, field mapping, numeric conditions, branching | Both paths demonstrated; acceptance checks incomplete |
 | [L02 — Café Inventory Report](01-automation-foundations/L02-cafe-inventory-report/) | JSON arrays, Split Out, expressions, per-item branching | Seven-node workflow executed; sample checks passed |
+| [L03 — Café Inventory Intelligence](01-automation-foundations/L03-cafe-inventory-intelligence/) | Filtering, sorting, limiting, aggregation and full-inventory statistics | Nine nodes executed; both reporting paths demonstrated |
 
 ## Current milestone
 
-**2 of 60 planned lectures** completed as learning sessions. Two rule-based automation projects implemented locally. L02 processes five products, identifies three low-stock records, calculates 16 units of shortage and PKR 14,900 potential sales value. These are fictional data and not actual business results.
+**3 of 60 planned lectures** completed as learning sessions. Three rule-based automation projects implemented locally. L03 ranks two restocking priorities and summarizes all five products: 16 units of shortage and PKR 14,900 potential sales value. These are fictional data and not actual business results.
 
 ```mermaid
 flowchart LR
@@ -40,7 +41,7 @@ flowchart LR
 
 ## How to reproduce
 
-Install a compatible version of n8n using its [official installation guide](https://docs.n8n.io/hosting/installation/). Create a local workspace, import a project workflow JSON and execute manually. See each project's README for sample data and expected behavior. No AI model or API key is needed for the first two projects. Import copies have not been independently run in a clean instance.
+Install a compatible version of n8n using its [official installation guide](https://docs.n8n.io/hosting/installation/). Create a local workspace, import a project workflow JSON and execute manually. See each project's README for sample data and expected behavior. No AI model or API key is needed for the first three projects. Import copies have not been independently run in a clean instance.
 
 ## Engineering principles
 

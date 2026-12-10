@@ -11,4 +11,4 @@ A provisional 60-lecture plan, subject to adjustment based on demonstrated under
 | Deployment and security | 41–50 | Planned |
 | Commercial projects | 51–60 | Planned |
 
-Next: L03 — Filtering, sorting and aggregation. Each session includes conceptual learning, practical work, testing, and documentation. Commercial work is a goal, not a claim of current production readiness.
+Completed L01–L03. Next: L04 — continue automation foundations (topic to be confirmed). Each session includes conceptual learning, practical work, testing, and documentation. Commercial work is a goal, not a claim of current production readiness.
